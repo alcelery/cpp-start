@@ -1,0 +1,719 @@
+{
+  "workType": "homework",
+  "releaseId": "WUWZI5",
+  "student": "Кошина Александра",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 2.022 · 1.0 · WUWZI5",
+  "startedAt": "2026-11-29T15:34:54.0416207+03:00",
+  "updatedAt": "2026-11-29T19:55:14.4414947+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\nenum class Mode : int { Slow=1, Normal=2, Fast=3 };\nint interval(Mode mode) {\n    switch (mode){\n        case Mode::Slow:\n            return 60;\n            break;\n        case Mode::Normal:\n            return 15;\n            break;\n        case Mode::Fast:\n            return 5;\n            break;\n        default:\n            return -1;\n    }\n}\nint main(){std::cout\u003c\u003cinterval(Mode::Normal)\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "61930ec1d9ceada9a980d80551f72bfe525161a0042709de352f704361761e0a",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "60\n",
+            "actual": "60\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 132,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "15\n",
+            "actual": "15\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "5\n",
+            "actual": "5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1254,
+        "checkedAt": "2026-11-29T19:19:42.0776352+03:00"
+      },
+      "updatedAt": "2026-11-29T19:19:43.3357525+03:00"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\n\nconstexpr int min = 10;\nconstexpr int max = 90;\n\nbool isLevelValid(int lvl){\n    if (lvl \u003c min || lvl \u003e max) return false;\n    return true;\n}\nint alarmCode(int level){if(isLevelValid(level))return 0;return 1;}\nint displayLevel(int level){if(isLevelValid(level))return level;return -1;}\nint main(){std::cout\u003c\u003calarmCode(50)\u003c\u003c' '\u003c\u003cdisplayLevel(50)\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "9e4c9aceaf6c308aa3c5857b14ea6dd957a390bc69d419a22e93fcaee49fa709",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "false 1 -1\n",
+            "actual": "false 1 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 112,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "true 0 10\n",
+            "actual": "true 0 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 20,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "true 0 50\n",
+            "actual": "true 0 50\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "true 0 90\n",
+            "actual": "true 0 90\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "false 1 -1\n",
+            "actual": "false 1 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "false 1 -1\n",
+            "actual": "false 1 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1210,
+        "checkedAt": "2026-11-29T19:49:46.2520657+03:00"
+      },
+      "updatedAt": "2026-11-29T19:49:47.4664688+03:00"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\n\nint countInRange(const int* data,int size){\n    if (size == 0) return 0;\n    if (size \u003c 0 || data == nullptr) return -1;\n    int count = 0;\n    for (int i = 0; i \u003c size; i++){\n        if (data[i] \u003e= -10 \u0026\u0026 data[i] \u003c= 10) count += 1;\n    }\n    return count;\n}\nint main(){int data[]{-11,-10,0,10,11};std::cout\u003c\u003ccountInRange(data,5)\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "229de030388040ea571f7ab495073ded7952657a246c404484d8649628913cc6",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "3\n",
+            "actual": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 55,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "1\n",
+            "actual": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 7",
+            "input": "7\n",
+            "expected": "2 3\n",
+            "actual": "2 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1169,
+        "checkedAt": "2026-11-29T19:19:44.7472801+03:00"
+      },
+      "updatedAt": "2026-11-29T19:19:45.9189622+03:00"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\nint findFirst(const int* data,int size,int target){\n    if (size \u003c= 0 || data == nullptr) return -1;\n    for (int i = 0; i \u003c size; i++){\n        if(data[i] == target){\n            return i;\n        }\n    }\n    return -1;\n}\nint main(){int data[]{7,4,7,9};std::cout\u003c\u003cfindFirst(data,4,7)\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "f02ba60f0818471118d7cafe54108fa730541ed5161b7ef10de6c63e4ff6beee",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 121,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "3\n",
+            "actual": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 7",
+            "input": "7\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1272,
+        "checkedAt": "2026-11-29T19:19:46.003881+03:00"
+      },
+      "updatedAt": "2026-11-29T19:19:47.281025+03:00"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nbool tryMin(const int* data,int size,int\u0026 result){\n    if (data == nullptr || size \u003c= 0) return false;\n    int min = 99;\n    for (int i = 0; i \u003c size; i++){\n        if (data[i] \u003c min){\n            min = data[i];\n        }\n    }\n    if (min != 99){\n        result = min;\n    }\n    return true;\n}\nint main(){int data[]{5,8,2};int result{99};bool ok=tryMin(data,3,result);std::cout\u003c\u003cstd::boolalpha\u003c\u003cok\u003c\u003c' '\u003c\u003cresult\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "cf555edff3bacbd4b570e1bdbbafaf2d7536948c079a31adb8e8e613b620d307",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "true 2\n",
+            "actual": "true 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 112,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "true -7\n",
+            "actual": "true -7\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "true 17\n",
+            "actual": "true 17\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "false 99\n",
+            "actual": "false 99\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "false 88\n",
+            "actual": "false 88\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "false 77\n",
+            "actual": "false 77\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 26,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1212,
+        "checkedAt": "2026-11-29T19:19:47.3639948+03:00"
+      },
+      "updatedAt": "2026-11-29T19:19:48.5793971+03:00"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\nbool replaceAt(int* data,int size,int index,int value){\n    if (data == nullptr) return false;\n    if (size \u003c= 0 || index \u003c 0 || index \u003e= size) return false;\n    if (value \u003c -100 || value \u003e 100) return false;\n    data[index] = value;\n    return true;\n}\nint main(){int data[]{3,8,9};bool ok=replaceAt(data,3,1,12);std::cout\u003c\u003cstd::boolalpha\u003c\u003cok\u003c\u003c' '\u003c\u003cdata[1]\u003c\u003c'\\n';return 0;}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "8be48341aa4ab62bb56b633ce255eb480042e33e4f1c9973a9781150275abf71",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "true 3 12 9\n",
+            "actual": "true 3 12 9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 110,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "true -100\n",
+            "actual": "true -100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 22,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "true 100\n",
+            "actual": "true 100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "false 3 8\n",
+            "actual": "false 3 8\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "false 3\n",
+            "actual": "false 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "false 3\n",
+            "actual": "false 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 7",
+            "input": "7\n",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 22,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 8",
+            "input": "8\n",
+            "expected": "false 3\n",
+            "actual": "false 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1252,
+        "checkedAt": "2026-11-29T19:19:48.6652685+03:00"
+      },
+      "updatedAt": "2026-11-29T19:19:49.9224354+03:00"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\n\nconstexpr int minLim = 0;\nconstexpr int maxLim = 50;\n\nbool isAccepted(int value){\n    if (value \u003c minLim || value \u003e maxLim) return false;\n    return true;\n}\n\nbool summarize(const int* data, int size, int\u0026 count, int* sum){\n    if (size \u003c 0 || size \u003e 20) return false;\n    if (size \u003e 0){\n        if (data == nullptr) return false;\n    }\n    \n    count = 0;\n    if (size == 0) {\n        if (sum != nullptr) *sum = 0;\n        return true;\n    }\n    \n    int summa = 0;\n    for (int i = 0; i \u003c size; i++){\n        if(isAccepted(data[i])){\n            count++;\n            summa += data[i]; \n        }\n    }\n    \n    if (sum != nullptr) *sum = summa;\n    return true;\n}\n\nint main(){int data[]{-1,0,20,51,50};int count{-1},sum{-1};bool ok=summarize(data,5,count,\u0026sum);std::cout\u003c\u003cstd::boolalpha\u003c\u003cok\u003c\u003c' '\u003c\u003ccount\u003c\u003c' '\u003c\u003csum\u003c\u003c'\\n';return 0;}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "04ae4f4b248956ff4e2b0203bb257bcd6e5236350c4a2f7a2e16e1e218b0d9ff",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Проверка 1",
+            "input": "1\n",
+            "expected": "true 3 70\n",
+            "actual": "true 3 70\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 128,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2\n",
+            "expected": "true 0 0\n",
+            "actual": "true 0 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n",
+            "expected": "true 2\n",
+            "actual": "true 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "4\n",
+            "expected": "true 0 0\n",
+            "actual": "true 0 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "5\n",
+            "expected": "false 5 6\n",
+            "actual": "false 5 6\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 6",
+            "input": "6\n",
+            "expected": "false 5 6\n",
+            "actual": "false 5 6\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 7",
+            "input": "7\n",
+            "expected": "true 20 0\n",
+            "actual": "true 20 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 8",
+            "input": "8\n",
+            "expected": "false 5 6\n",
+            "actual": "false 5 6\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Проверка 9",
+            "input": "9\n",
+            "expected": "false true true false\n",
+            "actual": "false true true false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1272,
+        "checkedAt": "2026-11-29T19:42:14.2445075+03:00"
+      },
+      "updatedAt": "2026-11-29T19:42:15.5187653+03:00"
+    },
+    "5.1": {
+      "code": "// Только для анализа. НЕ запускайте этот фрагмент.\nint sum(const int* a, int n) {\n    int total = 0;\n    for (int i = 0; i \u003c= n; ++i) total += a[i];\n    return total;\n}\nvoid writeResult(int* out, int value) {\n    *out = value;\n}\n// Вызов: int a[]{4, 5, 6}; sum(a, 3);\n// Вызов: writeResult(nullptr, 10);\n",
+      "answers": [
+        "Такой вызов опасен, потому что в цикле попытка прочитать 3 индекс в массиве, которого нет. Это выход за границы массива, что может привести к неопределенному поведению.\nДопустимыми индексами являются 0, 1, 2. Ошибочной итерацией будет, когда  i = 3. Правильное условие будет i \u003c n.\n\nСумма после исправления: 15 (4 + 5 + 6).",
+        "Функция разыменовывает нулевой указатель, что приведет завершению программы.\nБезопасная проверка:\nif (out != nullptr) {\n    *out = value;\n}\nПри nullptr будет попытка записи по нулевому адресу, что вызовет падение программы.",
+        "Для устранения дублирования я создала функцию isLevelValid(int lvl), которая возвращает bool. Теперь вместо дублирующей проверки, вызывается isLevelValid(lvl).\nДва граничных теста: \nТест на границе (lvl = 10): До этого alarmCode(10) вернул бы 0, а displayLevel(10) вернул бы 10. После поведение не изменилось.\nТест на границе (lvl = 91): До этого alarmCode(91) вернул бы 1, displayLevel(91) вернул бы -1. После поведение не изменилось."
+      ],
+      "result": {
+        "status": "review",
+        "message": "Ответы сохранены для разбора с преподавателем. Автоматическая оценка содержания не выставляется.",
+        "codeHash": "920a7799f2b8f3bfc2a31cf550b01f212b1a9d5795ba0d998cfcdafe2f115836",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [],
+        "durationMs": 0,
+        "checkedAt": "2026-11-29T19:55:14.4161947+03:00"
+      },
+      "updatedAt": "2026-11-29T19:55:14.4414947+03:00"
+    }
+  }
+}
