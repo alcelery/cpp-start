@@ -1,0 +1,801 @@
+{
+  "student": "Геращенко Ксения",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 1 · 0.1.0",
+  "startedAt": "2026-11-19T12:19:52.8993359+03:00",
+  "updatedAt": "2026-11-19T14:40:50.4189021+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nint main() {\n    std::string customer;\n    int count;\n    double price;\n\n    std::getline(std::cin, customer);\n    \n    std::cin \u003e\u003e count \u003e\u003e price;\n\n    if (!std::cin) {\n        std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n        return 1;\n    }\n\n    if (count \u003c 0 || count \u003e 100 || price \u003c= 0 || price \u003e 5000) {\n        std::cout \u003c\u003c \"Invalid data\" \u003c\u003c std::endl;\n        return 0;\n    }\n\n    std::cout \u003c\u003c \"Customer: \" \u003c\u003c customer \u003c\u003c std::endl;\n    std::cout \u003c\u003c \"Total: \" \u003c\u003c count * price \u003c\u003c std::endl;\n\n    return 0;\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "346e28665f6cc62bfd08ea88d75f03bb591f90470fffc391a0b0dd09df4495c6",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Имя с пробелами",
+            "input": "Anna Petrova\n4 12.5\n",
+            "expected": "Customer: Anna Petrova\nTotal: 50\n",
+            "actual": "Customer: Anna Petrova\r\nTotal: 50\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 267,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевой заказ",
+            "input": "Ivan\n0 20\n",
+            "expected": "Customer: Ivan\nTotal: 0\n",
+            "actual": "Customer: Ivan\r\nTotal: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 60,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Границы",
+            "input": "A B\n100 5000\n",
+            "expected": "Customer: A B\nTotal: 500000\n",
+            "actual": "Customer: A B\r\nTotal: 500000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 63,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательное количество",
+            "input": "Ivan\n-1 20\n",
+            "expected": "Invalid data\n",
+            "actual": "Invalid data\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 65,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Недопустимая цена",
+            "input": "Ivan\n1 0\n",
+            "expected": "Invalid data\n",
+            "actual": "Invalid data\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 70,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ошибка чтения",
+            "input": "Ivan\nx 20\n",
+            "expected": "Input error\n",
+            "actual": "Input error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 49,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1623,
+        "checkedAt": "2026-11-19T12:21:11.9990658+03:00"
+      },
+      "updatedAt": "2026-11-19T12:21:13.6304242+03:00"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nint fullBoxes(int items, int capacity);\n\nint main()\n{\n    int items, capacity;\n    std::cin \u003e\u003e items \u003e\u003e capacity;\n    \n    std::cout \u003c\u003c fullBoxes(items, capacity) \u003c\u003c std::endl;\n    \n    return 0;\n}\n\nint fullBoxes(int items, int capacity)\n{\n    return items / capacity;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "4b2981ea26f1dac8aed68eeabf3a55cac3afb859fdd4e6b9cdcc384a43691c15",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Есть остаток",
+            "input": "17 5",
+            "expected": "3\n",
+            "actual": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 292,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Точное заполнение",
+            "input": "20 5",
+            "expected": "4\n",
+            "actual": "4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 62,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Меньше вместимости",
+            "input": "3 5",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 63,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нет предметов",
+            "input": "0 7",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 68,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Вместимость один",
+            "input": "9 1",
+            "expected": "9\n",
+            "actual": "9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 64,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 2224,
+        "checkedAt": "2026-11-19T12:22:29.945528+03:00"
+      },
+      "updatedAt": "2026-11-19T12:22:32.1783664+03:00"
+    },
+    "1.3": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\ndouble waterCost(double liters, double rate);\n\nint main()\n{\n    double liters, rate;\n    std::cin \u003e\u003e liters \u003e\u003e rate;\n    \n    std::cout \u003c\u003c waterCost(liters, rate) \u003c\u003c std::endl;\n    \n    return 0;\n}\n\ndouble waterCost(double liters, double rate)\n{\n    return (liters / 1000.0) * rate;\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "a9015480a10addc6155c0b6e4fd025df606d0421b60d2be57f36cb127db6e535",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Один кубометр",
+            "input": "1000 45",
+            "expected": "45\n",
+            "actual": "45\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 240,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Дробный объём",
+            "input": "2500 40",
+            "expected": "100\n",
+            "actual": "100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 69,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Один литр",
+            "input": "1 100",
+            "expected": "0.1\n",
+            "actual": "0.1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 66,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевой расход",
+            "input": "0 60",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 61,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 2365,
+        "checkedAt": "2026-11-19T12:23:54.8193919+03:00"
+      },
+      "updatedAt": "2026-11-19T12:23:57.1943731+03:00"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nbool mayAttend(int age, bool permission);\n\nint main()\n{\n    int age;\n    bool permission;\n    std::cin \u003e\u003e age \u003e\u003e permission;\n\n    std::cout \u003c\u003c mayAttend(age, permission) \u003c\u003c std::endl;\n    \n    return 0;\n}\n\nbool mayAttend(int age, bool permission)\n{\n    if (age \u003e= 16) {\n        return true;\n    }\n    if (age \u003e= 12) {\n        return permission;\n    }\n    return false;\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "a5dc246b3f4386615fc9a4dbada65e7222709754753944f9f390eae471fe5b8b",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Младше границы",
+            "input": "11 1",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 227,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нижняя граница с разрешением",
+            "input": "12 1",
+            "expected": "true\n",
+            "actual": "true\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 56,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нет разрешения",
+            "input": "15 0",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 52,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Самостоятельный допуск",
+            "input": "16 0",
+            "expected": "true\n",
+            "actual": "true\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 54,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Возраст 12 без разрешения",
+            "input": "12 0",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 54,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1755,
+        "checkedAt": "2026-11-19T12:28:13.857896+03:00"
+      },
+      "updatedAt": "2026-11-19T12:28:15.6195277+03:00"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\n\nint main() {\n    int count;\n    std::cin \u003e\u003e count;\n\n    if (!std::cin) {\n        std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n        return 1;\n    }\n\n    if (count \u003c 0 || count \u003e 8) {\n        std::cout \u003c\u003c \"Invalid count\" \u003c\u003c std::endl;\n        return 0;\n    }\n\n    int accepted = 0;\n    double total = 0.0;\n\n    for (int i = 0; i \u003c count; i++) {\n        double sum;\n        std::cin \u003e\u003e sum;\n\n        if (!std::cin) {\n            std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n            return 1;\n        }\n\n        if (sum \u003c= 0 || sum \u003e 5000) {\n            continue;\n        }\n\n        accepted++;\n        total += sum;\n    }\n\n    std::cout \u003c\u003c \"Accepted: \" \u003c\u003c accepted \u003c\u003c std::endl;\n    std::cout \u003c\u003c \"Total: \" \u003c\u003c total \u003c\u003c std::endl;\n\n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "5a24e00343dd19a3f9a2695b4d9e888eabe07d20c547a9aea6f576adf60c16f4",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Допустимые и отклонённые",
+            "input": "4\n1500 -2 0 1200\n",
+            "expected": "Accepted: 2\nTotal: 2700\n",
+            "actual": "Accepted: 2\r\nTotal: 2700\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 197,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль попыток",
+            "input": "0\n",
+            "expected": "Accepted: 0\nTotal: 0\n",
+            "actual": "Accepted: 0\r\nTotal: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 33,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Все отклонены",
+            "input": "2\n-1 5000.1\n",
+            "expected": "Accepted: 0\nTotal: 0\n",
+            "actual": "Accepted: 0\r\nTotal: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 30,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Верхние границы",
+            "input": "8\n5000 5000 5000 5000 5000 5000 5000 5000\n",
+            "expected": "Accepted: 8\nTotal: 40000\n",
+            "actual": "Accepted: 8\r\nTotal: 40000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 28,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неверное количество",
+            "input": "9\n",
+            "expected": "Invalid count\n",
+            "actual": "Invalid count\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 31,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ошибка после принятой суммы",
+            "input": "2\n100 x\n",
+            "expected": "Input error\n",
+            "actual": "Input error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 34,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 930,
+        "checkedAt": "2026-11-19T12:37:49.8377589+03:00"
+      },
+      "updatedAt": "2026-11-19T12:37:50.7704493+03:00"
+    },
+    "2.3": {
+      "code": "#include \u003ciostream\u003e\n\nint sumMultiples(int limit, int step);\n\nint main()\n{\n    int limit, step;\n    std::cin \u003e\u003e limit \u003e\u003e step;\n    std::cout \u003c\u003c sumMultiples(limit, step) \u003c\u003c std::endl;\n    return 0;\n}\n\nint sumMultiples(int limit, int step)\n{\n    int sum = 0;\n    for (int i = 1; i \u003c= limit; i++) {\n        if (i % step == 0) { \n            sum += i;\n        }\n    }\n    return sum;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "c420e5f67c4a5958fc996b8af2cc419df7622a667c6807eaed41bd0d05b3f30e",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Кратные четырём",
+            "input": "15 4",
+            "expected": "24\n",
+            "actual": "24\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 211,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Кратные трём",
+            "input": "10 3",
+            "expected": "18\n",
+            "actual": "18\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 56,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевая граница",
+            "input": "0 1",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 55,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Шаг больше границы",
+            "input": "3 5",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 52,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Граница входит в сумму",
+            "input": "20 5",
+            "expected": "50\n",
+            "actual": "50\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 55,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1932,
+        "checkedAt": "2026-11-19T12:42:29.3819425+03:00"
+      },
+      "updatedAt": "2026-11-19T12:42:31.3189798+03:00"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nnamespace hall\n{\n    bool isPossible(int inside, int capacity);\n    int advance(int inside);\n}\nint main()\n{\n    int inside{};\n    const int capacity{2};\n    for (int attempt{}; attempt \u003c 4; ++attempt)\n    {\n        if (!hall::isPossible(inside, capacity))\n        {\n            std::cout \u003c\u003c \"Rejected\\n\";\n            continue;\n        }\n        inside = hall::advance(inside);\n        std::cout \u003c\u003c \"Accepted\\n\";\n    }\n    std::cout \u003c\u003c \"Inside: \" \u003c\u003c inside \u003c\u003c \"\\n\";\n    return 0;\n}\nnamespace hall\n{\n    bool isPossible(int inside, int capacity) { return inside \u003c capacity; }\n    int advance(int inside) { return inside + 1; }\n}\n",
+      "answers": [
+        "Программа моделирует процесс пропуска людей в помещение с ограниченной вместимостью (например, в небольшой конференц-зал, примерочную или лифт)",
+        "1. (attempt = 0): inside равен 0. Условие 0 \u003c 2 истинно (isPossible возвращает true)\nЧеловек проходит, inside становится 1. Вывод: Accepted\n\n2. (attempt = 1): inside равен 1. Условие 1 \u003c 2 истинно. Человек проходит, inside становится 2. Вывод: Accepted\n\n3. (attempt = 2): inside равен 2. Условие 2 \u003c 2 ложно. Срабатывает continue, человек не проходит, inside не меняется. Вывод: Rejected\n\n4. (attempt = 3): inside всё ещё равен 2. Условие снова ложно. Вывод: Rejected\n\nКонечное значение Inside: 2, так как помещение заполнилось до предела",
+        "Передача по значению создаёт копии: inside в main и параметры в функциях — разные переменные. capacity видна только в main (передаётся аргументом), attempt — только в цикле. advance возвращает новое число через return, но без присваивания inside = hall::advance(inside); результат теряется, и inside не меняется"
+      ],
+      "result": {
+        "status": "review",
+        "message": "Ответы сохранены для разбора с преподавателем. Автоматическая оценка содержания не выставляется.",
+        "codeHash": "0f0d3c653a17104bce3c3218813b8029a1adf067f4f3290b1b0e1126466cdb7b",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [],
+        "durationMs": 0,
+        "checkedAt": "2026-11-19T14:04:51.3755449+03:00"
+      },
+      "updatedAt": "2026-11-19T14:04:51.3854486+03:00"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\n\nnamespace audit\n{\n    int advance(int count);\n    void showState(int count);\n}\n\nint main()\n{\n    int count{};\n    if (!(std::cin \u003e\u003e count)) { std::cout \u003c\u003c \"Input error\\n\"; return 1; }\n    if (count \u003e= 0) { count = audit::advance(count); }\n    audit::showState(count);\n    std::cout \u003c\u003c \"Done\\n\";\n    return 0;\n}\n\nnamespace audit\n{\n    int advance(int count)\n    {\n        return count + 1;\n    }\n    \n    void showState(int count)\n    {\n        if (count \u003c 0)\n        {\n            std::cout \u003c\u003c \"Invalid\\n\";\n            return; \n        }\n        std::cout \u003c\u003c \"Count: \" \u003c\u003c count \u003c\u003c \"\\n\";\n    }\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "1ef55fedc169b69b483e3b547e66581a23cc1d69effacbda6c2278017bca99a6",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Обычный результат",
+            "input": "4",
+            "expected": "Count: 5\nDone\n",
+            "actual": "Count: 5\r\nDone\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 227,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевое значение",
+            "input": "0",
+            "expected": "Count: 1\nDone\n",
+            "actual": "Count: 1\r\nDone\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 57,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ранний выход из void",
+            "input": "-1",
+            "expected": "Invalid\nDone\n",
+            "actual": "Invalid\r\nDone\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 65,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1460,
+        "checkedAt": "2026-11-19T12:47:49.1413149+03:00"
+      },
+      "updatedAt": "2026-11-19T12:47:50.6107582+03:00"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\n\nnamespace rental\n{\n    bool validOrder(int item, int hours)\n    {\n        return item \u003e= 1 \u0026\u0026 item \u003c= 3 \u0026\u0026 hours \u003e= 1 \u0026\u0026 hours \u003c= 12;\n    }\n\n    double orderCost(int item, int hours, bool member)\n    {\n        const double rate1 = 100.0;\n        const double rate2 = 150.0;\n        const double rate3 = 250.0;\n        const double discount = 0.1;\n\n        double rate = 0;\n        if (item == 1) rate = rate1;\n        else if (item == 2) rate = rate2;\n        else if (item == 3) rate = rate3;\n\n        double total = rate * hours;\n\n        if (member) {\n            total = total * (1.0 - discount);\n        }\n\n        return total;\n    }\n}\n\nint main()\n{\n    int item, hours, memberInput;\n    \n    std::cin \u003e\u003e item \u003e\u003e hours \u003e\u003e memberInput;\n    \n    bool member = (memberInput == 1);\n\n    if (rental::validOrder(item, hours)) {\n        std::cout \u003c\u003c \"true\\n\";\n        std::cout \u003c\u003c rental::orderCost(item, hours, member) \u003c\u003c \"\\n\";\n    } else {\n        std::cout \u003c\u003c \"false\\n\";\n    }\n\n    return 0;\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "770baec5134fc58dddbbe16b0735f20e07a4aff835cacc9fb9abbcddd7c61328",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Первый тариф",
+            "input": "1 1 0",
+            "expected": "true\n100\n",
+            "actual": "true\r\n100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 98,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Скидка участника",
+            "input": "2 3 1",
+            "expected": "true\n405\n",
+            "actual": "true\r\n405\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 31,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Верхняя граница времени",
+            "input": "3 12 1",
+            "expected": "true\n2700\n",
+            "actual": "true\r\n2700\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 28,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неизвестный вид",
+            "input": "0 1 0",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 32,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Слишком много часов",
+            "input": "2 13 0",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 23,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль часов",
+            "input": "1 0 0",
+            "expected": "false\n",
+            "actual": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 26,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1118,
+        "checkedAt": "2026-11-19T14:07:59.9646111+03:00"
+      },
+      "updatedAt": "2026-11-19T14:08:01.0862359+03:00"
+    },
+    "4.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nnamespace rental\n{\n    bool validOrder(int item, int hours);\n    double orderCost(int item, int hours, bool member);\n    void printReceipt(int item, int hours, bool member);\n}\n\nint main()\n{\n    int item, hours, memberInput;\n    \n    if (!(std::cin \u003e\u003e item \u003e\u003e hours \u003e\u003e memberInput)) {\n        std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n        return 1;\n    }\n\n    bool member = (memberInput == 1);\n\n    rental::printReceipt(item, hours, member);\n    \n    std::cout \u003c\u003c \"Ready\" \u003c\u003c std::endl;\n\n    return 0;\n}\n\nnamespace rental\n{\n    bool validOrder(int item, int hours)\n    {\n        return item \u003e= 1 \u0026\u0026 item \u003c= 3 \u0026\u0026 hours \u003e= 1 \u0026\u0026 hours \u003c= 12;\n    }\n\n    double orderCost(int item, int hours, bool member)\n    {\n        const double rate1 = 100.0;\n        const double rate2 = 150.0;\n        const double rate3 = 250.0;\n        const double discount = 0.1;\n\n        double rate = 0.0;\n        if (item == 1) rate = rate1;\n        else if (item == 2) rate = rate2;\n        else if (item == 3) rate = rate3;\n\n        double total = rate * hours;\n\n        if (member) {\n            total = total * (1.0 - discount);\n        }\n\n        return total;\n    }\n\n    void printReceipt(int item, int hours, bool member)\n    {\n        if (!validOrder(item, hours)) {\n            std::cout \u003c\u003c \"Invalid order\" \u003c\u003c std::endl;\n            return;\n        }\n\n        double cost = orderCost(item, hours, member);\n        std::cout \u003c\u003c \"Cost: \" \u003c\u003c cost \u003c\u003c std::endl;\n        \n        std::cout \u003c\u003c \"Member: \" \u003c\u003c (member ? \"true\" : \"false\") \u003c\u003c std::endl;\n    }\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "54326ab9bda3cb7179276fd2f4091131fbdf03dd54f67c8ffa4b7afc9416545b",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Квитанция со скидкой",
+            "input": "2 3 1",
+            "expected": "Cost: 405\nMember: true\nReady\n",
+            "actual": "Cost: 405\r\nMember: true\r\nReady\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 97,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Обычный заказ",
+            "input": "3 1 0",
+            "expected": "Cost: 250\nMember: false\nReady\n",
+            "actual": "Cost: 250\r\nMember: false\r\nReady\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 30,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Возврат после отказа",
+            "input": "4 1 0",
+            "expected": "Invalid order\nReady\n",
+            "actual": "Invalid order\r\nReady\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 28,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неверное время",
+            "input": "1 0 1",
+            "expected": "Invalid order\nReady\n",
+            "actual": "Invalid order\r\nReady\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 26,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1019,
+        "checkedAt": "2026-11-19T14:09:46.9907451+03:00"
+      },
+      "updatedAt": "2026-11-19T14:09:48.0161978+03:00"
+    },
+    "4.3": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nnamespace rental\n{\n    bool validOrder(int item, int hours);\n    double orderCost(int item, int hours, bool member);\n    void printReceipt(int item, int hours, bool member);\n}\n\nnamespace report\n{\n    void printValue(int value) { std::cout \u003c\u003c value \u003c\u003c std::endl; }\n    void printValue(double value) { std::cout \u003c\u003c value \u003c\u003c std::endl; }\n    void printValue(bool value) { std::cout \u003c\u003c (value ? \"true\" : \"false\") \u003c\u003c std::endl; }\n}\n\nint main()\n{\n    std::string customer;\n    std::getline(std::cin, customer);\n    if (!std::cin) {\n        std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n        return 1;\n    }\n\n    int orders = 0;\n    double revenue = 0.0;\n\n    std::cout \u003c\u003c \"Customer: \" \u003c\u003c customer \u003c\u003c std::endl;\n\n    int command;\n    while (std::cin \u003e\u003e command) {\n        if (command == 0) {\n            break;\n        }\n        else if (command == 1) {\n            int item, hours, memberInt;\n            if (!(std::cin \u003e\u003e item \u003e\u003e hours \u003e\u003e memberInt)) {\n                std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n                return 1;\n            }\n            if (memberInt != 0 \u0026\u0026 memberInt != 1) {\n                std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n                return 1;\n            }\n            bool member = (memberInt == 1);\n\n            if (rental::validOrder(item, hours)) {\n                rental::printReceipt(item, hours, member);\n                orders++;\n                revenue += rental::orderCost(item, hours, member);\n            }\n            else {\n                std::cout \u003c\u003c \"Invalid order\" \u003c\u003c std::endl;\n            }\n        }\n        else {\n            std::cout \u003c\u003c \"Unknown command\" \u003c\u003c std::endl;\n        }\n    }\n\n    if (!std::cin \u0026\u0026 !std::cin.eof()) {\n        std::cout \u003c\u003c \"Input error\" \u003c\u003c std::endl;\n        return 1;\n    }\n\n    std::cout \u003c\u003c \"Orders: \";\n    report::printValue(orders);\n    std::cout \u003c\u003c \"Revenue: \";\n    report::printValue(revenue);\n\n    return 0;\n}\n\nnamespace rental\n{\n    bool validOrder(int item, int hours)\n    {\n        return item \u003e= 1 \u0026\u0026 item \u003c= 3 \u0026\u0026 hours \u003e= 1 \u0026\u0026 hours \u003c= 12;\n    }\n\n    double orderCost(int item, int hours, bool member)\n    {\n        const double rate1 = 100.0;\n        const double rate2 = 150.0;\n        const double rate3 = 250.0;\n        const double discount = 0.1;\n\n        double rate = 0.0;\n        if (item == 1) rate = rate1;\n        else if (item == 2) rate = rate2;\n        else if (item == 3) rate = rate3;\n\n        double total = rate * hours;\n\n        if (member) {\n            total = total * (1.0 - discount);\n        }\n\n        return total;\n    }\n\n    void printReceipt(int item, int hours, bool member)\n    {\n        double cost = orderCost(item, hours, member);\n        std::cout \u003c\u003c \"Cost: \" \u003c\u003c cost \u003c\u003c std::endl;\n        std::cout \u003c\u003c \"Member: \" \u003c\u003c (member ? \"true\" : \"false\") \u003c\u003c std::endl;\n    }\n}",
+      "result": {
+        "status": "failed",
+        "message": "Есть расхождения. Откройте результаты проверок.",
+        "codeHash": "94d568a8d5defd219cb710b1893f8b9aedc59b674aa7f2b0861fc41f617f3e80",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Два заказа",
+            "input": "Anna Petrova\n1\n2 3 1\n1\n3 1 0\n0\n",
+            "expected": "Customer: Anna Petrova\nCost: 405\nMember: true\nCost: 250\nMember: false\nOrders: 2\nRevenue: 655\n",
+            "actual": "Customer: Anna Petrova\r\nCost: 405\r\nMember: true\r\nCost: 250\r\nMember: false\r\nOrders: 2\r\nRevenue: 655\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 50,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль заказов",
+            "input": "Ivan\n0\n",
+            "expected": "Customer: Ivan\nOrders: 0\nRevenue: 0\n",
+            "actual": "Customer: Ivan\r\nOrders: 0\r\nRevenue: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 20,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неверная команда",
+            "input": "N\n5\n0\n",
+            "expected": "Customer: N\nUnknown command\nOrders: 0\nRevenue: 0\n",
+            "actual": "Customer: N\r\nUnknown command\r\nOrders: 0\r\nRevenue: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отказ и допустимый заказ",
+            "input": "N\n1\n4 1 0\n1\n1 2 0\n0\n",
+            "expected": "Customer: N\nInvalid order\nCost: 200\nMember: false\nOrders: 1\nRevenue: 200\n",
+            "actual": "Customer: N\r\nInvalid order\r\nCost: 200\r\nMember: false\r\nOrders: 1\r\nRevenue: 200\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ошибка чтения команды",
+            "input": "N\nx\n",
+            "expected": "Customer: N\nInput error\n",
+            "actual": "Customer: N\r\nInput error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 20,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Недопустимый ввод bool",
+            "input": "N\n1\n1 2 2\n",
+            "expected": "Customer: N\nInput error\n",
+            "actual": "Customer: N\r\nInput error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Сигнатуры и три перегрузки",
+            "input": "",
+            "expected": "7\n1.25\ntrue\nfalse\ntrue\n405\nInvalid order\nAfter\n",
+            "actual": "7\r\n1.25\r\ntrue\r\nfalse\r\ntrue\r\n405\r\nCost: 0\r\nMember: false\r\nAfter\r\n",
+            "stderr": "",
+            "passed": false,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 64,
+            "message": "Результат отличается от ожидаемого."
+          }
+        ],
+        "durationMs": 1082,
+        "checkedAt": "2026-11-19T14:40:49.3326346+03:00"
+      },
+      "updatedAt": "2026-11-19T14:40:50.4189021+03:00"
+    }
+  }
+}
