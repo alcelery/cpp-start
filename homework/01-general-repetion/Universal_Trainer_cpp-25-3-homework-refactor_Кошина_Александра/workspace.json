@@ -1,0 +1,793 @@
+{
+  "student": "Кошина Александра",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 1.01 · 0.1.1 · 25/3 · ДЗ за 3 пары",
+  "startedAt": "2026-11-27T23:54:40.6398576+03:00",
+  "updatedAt": "2026-11-29T14:36:36.113548+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\n\nconstexpr int pricePerHour = 120;\nconstexpr double discount = 0.25;\nconstexpr int minLimit = 1;\nconstexpr int maxLimit = 24;\n\nint rentalPrice(int hours, bool student) {\n    if (hours \u003c minLimit || hours \u003e maxLimit) return -1;\n    if (student) return hours * pricePerHour * (1 - discount);\n    return hours * pricePerHour;\n}\nint main() {\n    int hours{}, student{};\n    if (!(std::cin \u003e\u003e hours \u003e\u003e student)) return 1;\n    std::cout \u003c\u003c rentalPrice(hours, student != 0) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "85185604e895b5967f0ef95b1deff0073bfdbcee47f8dd90bae69db111299774",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp\r\nC:\\Users\\alexk\\AppData\\Local\\Temp\\universal-trainer-job-3669900134\\student.cpp(10): warning C4244: return: преобразование \"double\" в \"int\", возможна потеря данных",
+        "cases": [
+          {
+            "name": "Один час",
+            "input": "1 0\n",
+            "expected": "120\n",
+            "actual": "120\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 123,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Студенческая скидка",
+            "input": "2 1\n",
+            "expected": "180\n",
+            "actual": "180\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 132,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Верхняя граница",
+            "input": "24 1\n",
+            "expected": "2160\n",
+            "actual": "2160\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевые часы",
+            "input": "0 0\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Свыше суток",
+            "input": "25 0\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Час со скидкой",
+            "input": "1 1\n",
+            "expected": "90\n",
+            "actual": "90\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Двенадцать часов",
+            "input": "12 0\n",
+            "expected": "1440\n",
+            "actual": "1440\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1392,
+        "checkedAt": "2026-11-28T00:16:10.6769398+03:00"
+      },
+      "updatedAt": "2026-11-28T00:16:12.0742571+03:00"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\nenum class ServiceState : int { New = 1, Approved = 2, Closed = 3 };\nint stateCode(ServiceState state) {\n    switch (state){\n        case ServiceState::New:\n        return 10;\n        break;\n        case ServiceState::Approved:\n        return 20;\n        break;\n        case ServiceState::Closed:\n        return 30;\n        break;\n        default: \n        return -1;\n        break;\n    }\n}\nint main() {\n    int value{};\n    if (!(std::cin \u003e\u003e value)) return 1;\n    std::cout \u003c\u003c stateCode(static_cast\u003cServiceState\u003e(value)) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "d7c2fbce7606349f3cb9bc20677561b689ae8d4bd8ed76f12605a38117f5c7d0",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Новая",
+            "input": "1\n",
+            "expected": "10\n",
+            "actual": "10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 71,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Подтверждена",
+            "input": "2\n",
+            "expected": "20\n",
+            "actual": "20\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 88,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Закрыта",
+            "input": "3\n",
+            "expected": "30\n",
+            "actual": "30\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Несуществующий код",
+            "input": "99\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный код",
+            "input": "-4\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1096,
+        "checkedAt": "2026-11-29T13:16:49.5505612+03:00"
+      },
+      "updatedAt": "2026-11-29T13:16:50.6484074+03:00"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\nvoid addCredits(int\u0026 credits, int amount) {\n    if (credits \u003c 0 || credits \u003e 1000){\n        return;\n    }\n    if (amount \u003c 1 || amount \u003e 100){\n        return; \n    }\n    credits += amount;\n    if (credits \u003e 1000){\n        credits -= amount;\n    }\n}\nint main() {\n    int credits{}, amount{};\n    if (!(std::cin \u003e\u003e credits \u003e\u003e amount)) return 1;\n    addCredits(credits, amount);\n    std::cout \u003c\u003c credits \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "d3ea4d5af4362b0294db383af3676bbe471722aa3a7d055a1d33af1450661713",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычное пополнение",
+            "input": "50 20\n",
+            "expected": "70\n",
+            "actual": "70\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 64,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Предел достигнут",
+            "input": "1000 1\n",
+            "expected": "1000\n",
+            "actual": "1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 86,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Слишком большой взнос",
+            "input": "0 101\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный взнос",
+            "input": "0 -1\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ровно до предела",
+            "input": "950 50\n",
+            "expected": "1000\n",
+            "actual": "1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Переполнение лимита",
+            "input": "950 51\n",
+            "expected": "950\n",
+            "actual": "950\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Недопустимый баланс",
+            "input": "-5 20\n",
+            "expected": "-5\n",
+            "actual": "-5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1122,
+        "checkedAt": "2026-11-29T13:21:48.5304556+03:00"
+      },
+      "updatedAt": "2026-11-29T13:21:49.6545646+03:00"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\nvoid orderBounds(int\u0026 lower, int\u0026 upper) {\n    if (lower \u003e upper) {\n        std::swap(lower, upper);\n    }\n}\nint main() {\n    int a{}, b{};\n    if (!(std::cin \u003e\u003e a \u003e\u003e b)) return 1;\n    orderBounds(a,b);\n    std::cout \u003c\u003c a \u003c\u003c \" \" \u003c\u003c b \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "ff3d2c5308f10f3f95dde385d0c2897f5324d298f5a2469e45f0f4f2a2225cae",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Нужно поменять",
+            "input": "9 2\n",
+            "expected": "2 9\n",
+            "actual": "2 9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 74,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Уже упорядочены",
+            "input": "1 10\n",
+            "expected": "1 10\n",
+            "actual": "1 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 64,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Равные",
+            "input": "5 5\n",
+            "expected": "5 5\n",
+            "actual": "5 5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательные",
+            "input": "-1 -9\n",
+            "expected": "-9 -1\n",
+            "actual": "-9 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Разный знак",
+            "input": "-4 4\n",
+            "expected": "-4 4\n",
+            "actual": "-4 4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1072,
+        "checkedAt": "2026-11-29T13:24:13.1705641+03:00"
+      },
+      "updatedAt": "2026-11-29T13:24:14.2446949+03:00"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nbool charge(int* wallet, int cost) {\n    if (wallet == nullptr) return false;\n    if (cost \u003c= 0) return false;\n    if (*(wallet) \u003c 0) return false;\n    if (*(wallet) \u003c cost) return false;\n    *(wallet) -= cost;\n    return true;\n}\nint main() {\n    int money{}, cost{}, absent{};\n    if (!(std::cin \u003e\u003e money \u003e\u003e cost \u003e\u003e absent)) return 1;\n    const bool ok = charge(absent ? nullptr : \u0026money, cost);\n    std::cout \u003c\u003c ok \u003c\u003c \" \" \u003c\u003c money \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "4484bb8554560b97038d0a3dbbf75bcba491727f6f52d56779cced13d50f54b7",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Успешное списание",
+            "input": "30 10 0\n",
+            "expected": "1 20\n",
+            "actual": "1 20\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 63,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Недостаточно средств",
+            "input": "3 5 0\n",
+            "expected": "0 3\n",
+            "actual": "0 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 55,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный баланс",
+            "input": "-5 1 0\n",
+            "expected": "0 -5\n",
+            "actual": "0 -5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевая стоимость",
+            "input": "10 0 0\n",
+            "expected": "0 10\n",
+            "actual": "0 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательная стоимость",
+            "input": "10 -1 0\n",
+            "expected": "0 10\n",
+            "actual": "0 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустой кошелёк",
+            "input": "0 2 0\n",
+            "expected": "0 0\n",
+            "actual": "0 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отсутствующий адрес",
+            "input": "30 10 1\n",
+            "expected": "0 30\n",
+            "actual": "0 30\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1085,
+        "checkedAt": "2026-11-29T13:30:08.1924924+03:00"
+      },
+      "updatedAt": "2026-11-29T13:30:09.2799546+03:00"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\nint balanceOr(const int* wallet) {\n    if (wallet == nullptr){\n        return -1;\n    } else {\n        return *(wallet);\n    }\n}\nint main() {\n    int money{}, absent{};\n    if (!(std::cin \u003e\u003e money \u003e\u003e absent)) return 1;\n    std::cout \u003c\u003c balanceOr(absent ? nullptr : \u0026money) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "b2a596079bd211989ed1c11e249690147d07791f035ac837eb00fac2ba670405",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычный баланс",
+            "input": "123 0\n",
+            "expected": "123\n",
+            "actual": "123\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 74,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевой баланс",
+            "input": "0 0\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 60,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Указатель отсутствует",
+            "input": "50 1\n",
+            "expected": "-1\n",
+            "actual": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательное значение в объекте",
+            "input": "-8 0\n",
+            "expected": "-8\n",
+            "actual": "-8\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1044,
+        "checkedAt": "2026-11-29T13:32:33.3204574+03:00"
+      },
+      "updatedAt": "2026-11-29T13:32:34.3667492+03:00"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\n// TODO: уточните условия и выделите единую проверку.\nbool canShip(int stock, int requested) {\n    if (stock \u003e= 0 \u0026\u0026 requested \u003e 0 \u0026\u0026 requested \u003c= stock){\n        return true;\n    }\n    return false;\n}\nbool ship(int\u0026 stock, int requested) {\n    if (!canShip(stock, requested)) return false;\n    stock -= requested;\n    return true;\n}\nint main() {\n    int stock{}, requested{};\n    if (!(std::cin \u003e\u003e stock \u003e\u003e requested)) return 1;\n    const bool success = ship(stock, requested);\n    std::cout \u003c\u003c success \u003c\u003c \" \" \u003c\u003c stock \u003c\u003c \" \"\n              \u003c\u003c canShip(stock, requested) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "74cf6d9726fab84c01c6b86012da9b679001253f68e32098e8e8eb90b061a1e1",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычная выдача",
+            "input": "3 1\n",
+            "expected": "1 2 1\n",
+            "actual": "1 2 1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 71,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Склад пуст",
+            "input": "0 1\n",
+            "expected": "0 0 0\n",
+            "actual": "0 0 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 58,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевой запрос",
+            "input": "5 0\n",
+            "expected": "0 5 0\n",
+            "actual": "0 5 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Больше остатка",
+            "input": "5 6\n",
+            "expected": "0 5 0\n",
+            "actual": "0 5 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный склад",
+            "input": "-1 1\n",
+            "expected": "0 -1 0\n",
+            "actual": "0 -1 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Весь остаток",
+            "input": "10 10\n",
+            "expected": "1 0 0\n",
+            "actual": "1 0 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный запрос",
+            "input": "9 -2\n",
+            "expected": "0 9 0\n",
+            "actual": "0 9 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1103,
+        "checkedAt": "2026-11-29T13:52:08.4446378+03:00"
+      },
+      "updatedAt": "2026-11-29T13:52:09.5493812+03:00"
+    },
+    "4.2": {
+      "code": "#include \u003ciostream\u003e\n\nconstexpr int price = 150;\nconstexpr double discount = 0.2;\nconstexpr int minLessons = 1;\nconstexpr int maxLessons = 12;\n\nint priceFor(int sessions, bool discounted) {\n    if (sessions \u003c minLessons || sessions \u003e maxLessons) return -1;\n    int cost = sessions * price;\n    if (discounted) return cost * (1 - discount);\n    return cost;   \n}\nbool finishSale(int sessions, bool discounted, int* wallet, int\u0026 receipt) {\n    // TODO: разделите расчёт, проверку и запись результата.\n    if (wallet == nullptr) return false;\n    if (*wallet \u003c 0) return false;\n    if (*wallet \u003c price) return false;\n    if (!sessions) return false;\n    \n    int price = priceFor(sessions, discounted);\n    if (price == -1) return false;\n    \n    *wallet -= price;\n    receipt = price;\n    return true;\n}\nint main() {\n    int sessions{}, student{}, money{}, absent{};\n    if (!(std::cin \u003e\u003e sessions \u003e\u003e student \u003e\u003e money \u003e\u003e absent)) return 1;\n    int receipt = -99;\n    bool ok = finishSale(sessions,student!=0,absent ? nullptr : \u0026money,receipt);\n    std::cout \u003c\u003c ok \u003c\u003c \" \" \u003c\u003c money \u003c\u003c \" \" \u003c\u003c receipt \u003c\u003c \" \"\n              \u003c\u003c priceFor(sessions,student!=0) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "38957c588ea6a2ca16ac78d795077a494ad1892f4d6c95d3e75ab38111e5f532",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp\r\nC:\\Users\\alexk\\AppData\\Local\\Temp\\universal-trainer-job-2745200532\\student.cpp(11): warning C4244: return: преобразование \"double\" в \"int\", возможна потеря данных\r\nC:\\Users\\alexk\\AppData\\Local\\Temp\\universal-trainer-job-2745200532\\student.cpp(21): warning C4459: объявление \"price\" скрывает глобальное объявление\r\nC:\\Users\\alexk\\AppData\\Local\\Temp\\universal-trainer-job-2745200532\\student.cpp(3): note:  см. объявление \"price\"",
+        "cases": [
+          {
+            "name": "Одна обычная запись",
+            "input": "1 0 200 0\n",
+            "expected": "1 50 150 150\n",
+            "actual": "1 50 150 150\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 83,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Две льготные",
+            "input": "2 1 300 0\n",
+            "expected": "1 60 240 240\n",
+            "actual": "1 60 240 240\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 57,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Четыре льготные",
+            "input": "4 1 500 0\n",
+            "expected": "1 20 480 480\n",
+            "actual": "1 20 480 480\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Максимум занятий",
+            "input": "12 0 1800 0\n",
+            "expected": "1 0 1800 1800\n",
+            "actual": "1 0 1800 1800\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Максимум со скидкой",
+            "input": "12 1 1500 0\n",
+            "expected": "1 60 1440 1440\n",
+            "actual": "1 60 1440 1440\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль занятий",
+            "input": "0 0 1000 0\n",
+            "expected": "0 1000 -99 -1\n",
+            "actual": "0 1000 -99 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Свыше лимита",
+            "input": "13 0 10000 0\n",
+            "expected": "0 10000 -99 -1\n",
+            "actual": "0 10000 -99 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 17,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Мало денег",
+            "input": "1 0 120 0\n",
+            "expected": "0 120 -99 150\n",
+            "actual": "0 120 -99 150\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нет указателя",
+            "input": "1 0 200 1\n",
+            "expected": "0 200 -99 150\n",
+            "actual": "0 200 -99 150\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательное количество",
+            "input": "-1 1 500 0\n",
+            "expected": "0 500 -99 -1\n",
+            "actual": "0 500 -99 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный кошелёк",
+            "input": "3 1 -10 0\n",
+            "expected": "0 -10 -99 360\n",
+            "actual": "0 -10 -99 360\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1162,
+        "checkedAt": "2026-11-29T14:11:43.0329394+03:00"
+      },
+      "updatedAt": "2026-11-29T14:11:44.1975562+03:00"
+    },
+    "5.1": {
+      "code": "// ЗАДАНИЕ 5.1 — КОД-РЕВЬЮ\n// Прочитайте программу и ответьте на вопросы в трёх полях слева.\n// В примере специально оставлены проблемы для анализа.\n// Переписывать код справа для сдачи не требуется.\n\n#include \u003ciostream\u003e\n\n// Передача по значению: balance — локальная копия.\nvoid addCopy(int balance, int amount)\n{\n    if (amount \u003e 0)\n        balance += amount;\n}\n\n// Передача по ссылке: можно изменить исходную переменную.\nvoid addReference(int\u0026 balance, int amount)\n{\n    if (amount \u003e 0)\n        balance += amount;\n}\n\n// Передача по указателю: проверьте безопасность условий.\nbool payWithPointer(int* balance, int price)\n{\n    if (*balance \u003e= price)\n    {\n        *balance -= price;\n        return true;\n    }\n    return false;\n}\n\nint main()\n{\n    int balance{100};\n\n    addCopy(balance, 25);\n    addReference(balance, 25);\n\n    const bool paid = payWithPointer(\u0026balance, 30);\n\n    std::cout \u003c\u003c \"balance: \" \u003c\u003c balance \u003c\u003c \"\\n\";\n    std::cout \u003c\u003c \"paid: \" \u003c\u003c paid \u003c\u003c \"\\n\";\n\n    return 0;\n}\n\n// ВОПРОСЫ ДЛЯ АНАЛИЗА\n// 1. Каков вывод и почему int, int\u0026 и int* ведут себя так?\n// 2. Что произойдёт при nullptr или отрицательной цене?\n//    Где и в каком порядке нужны проверки?\n// 3. Как улучшить структуру похожего кода в заданиях\n//    1.1, 4.1 или 4.2? Приведите пример своего решения.\n",
+      "answers": [
+        "Программа выведет, что  balance = 95. addCopy получила копию и ее изменения не затронули сам  balance. addReference работает напрямую с самой переменной и баланс увеличился на 25. payWithPointer через адрес изменил саму переменную и от 125 отняли 30. В итог стал 95.",
+        "Важно проверять nullptr, потому что если передать в функцию нулевой указатель, попытка получить значение по его адресу приведет к неизвестному поведению.\nОпасной строкой является: if (*balance \u003e= price). В ней происходит разыменование *balance без проверки на nullptr.\nПорядок проверок должен быть примерно таким: проверить сам указатель на nullptr, проверить валидность цены, проверять баланс.\nЕсли передать отрицательную цену, то проверка баланса пройдет. В итоге считывание цены приведет к увеличенному балансу, что будет логической ошибкой.",
+        "При рефакторинге были вынесены магические числа в константы через constexpr. После проверила на примере из задания, а также проверил границы."
+      ],
+      "result": {
+        "status": "review",
+        "message": "Ответы сохранены для разбора с преподавателем. Автоматическая оценка содержания не выставляется.",
+        "codeHash": "1a49e5d3d8b78dcd794725de360fb826188d9df602d7b08d55521dc62d08ecf4",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [],
+        "durationMs": 0,
+        "checkedAt": "2026-11-29T14:36:36.1083267+03:00"
+      },
+      "updatedAt": "2026-11-29T14:36:36.113548+03:00"
+    }
+  }
+}
