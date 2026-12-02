@@ -1,0 +1,620 @@
+{
+  "workType": "homework",
+  "releaseId": "GY80Y1",
+  "student": "Кошина Александра",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 2.024 · 1.0 · GY80Y1",
+  "startedAt": "2026-12-02T17:07:42.6706354+03:00",
+  "updatedAt": "2026-12-02T22:02:34.593728+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\nint total{0};\nint* create(int value){\n    int local{value};\n    static int calls{0};\n    ++calls;\n    int* p{new int{local+calls}};\n    return p;\n}\nint main(){\n    int* result{create(4)};\n    {int temp{2};total+=temp;}\n    std::cout\u003c\u003c*result\u003c\u003c' '\u003c\u003ctotal\u003c\u003c'\\n';\n    delete result;\n    result=nullptr;\n    return 0;\n}\n",
+      "answers": [
+        "total и calls  у нас будет храниться до конца выполнения программы. value, local, p будет храниться до завершения функции. result будет храниться до выхода из main. temp будет храниться до выхода из своего блока кода. А объект new int удалиться после удаления result.",
+        "Время жизни объекта new не привязано к функции, оно длится до delete.  Отвечает за delete вызывающий код, где main делает delete result",
+        "local = 4, calls становится 1, создается new int{4+1} = 5.\ntotal += 2, будет total = 2.\nВывод: 5 2",
+        "Возвращался бы висячий указатель адреса локальной переменной. И разыменование приведет к неопределенному поведению. Проверка result != nullptr не гарантирует безопасность, потому что ненулевой указатель может указывать на уже свободную память. Безопасность обеспечивается корректным временем жизни, а не проверкой на null."
+      ],
+      "result": {
+        "status": "review",
+        "message": "Ответы сохранены для разбора с преподавателем. Автоматическая оценка содержания не выставляется.",
+        "codeHash": "5ef2a6f28b135c868e243f0f6e349f7b731639da21c58b1652e254fe952f9435",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [],
+        "durationMs": 0,
+        "checkedAt": "2026-12-02T17:24:37.082786+03:00"
+      },
+      "updatedAt": "2026-12-02T17:24:37.0965108+03:00"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\nint* createNumber(int value){\n    int* local = new int {value};\n    return local;\n}\nint main(){\n    int n{};\n    std::cin\u003e\u003en;\n    \n    int* p{createNumber(n)};\n    std::cout \u003c\u003c *p \u003c\u003c '\\n';\n    delete p;\n    p = nullptr;\n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "704fc7231c03432e5fea921bfa4304eb941ab85bb2ca36667b9fefe740531872",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычное значение",
+            "input": "42\n",
+            "expected": "42\n",
+            "actual": "42\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 97,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль",
+            "input": "0\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательное",
+            "input": "-17\n",
+            "expected": "-17\n",
+            "actual": "-17\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нижняя граница",
+            "input": "-1000\n",
+            "expected": "-1000\n",
+            "actual": "-1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Верхняя граница",
+            "input": "1000\n",
+            "expected": "1000\n",
+            "actual": "1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 584,
+        "checkedAt": "2026-12-02T17:31:09.8917823+03:00"
+      },
+      "updatedAt": "2026-12-02T17:31:10.4778775+03:00"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\nint main(){\n    int a{},b{};\n    std::cin\u003e\u003ea\u003e\u003eb;\n    \n    int* p1{new int{a}};\n    std::cout \u003c\u003c *p1 \u003c\u003c '\\n';\n    \n    int* p2=new int{b};\n    std::cout \u003c\u003c *p2 \u003c\u003c '\\n';\n    \n    delete p1;\n    delete p2;\n    p1 = nullptr;\n    p2 = nullptr;\n    \n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "75d2cdd007e46d1567382d9746b8d54d52198b1b294583db34060534220534d3",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Два числа",
+            "input": "3 9\n",
+            "expected": "3\n9\n",
+            "actual": "3\r\n9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 84,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Одинаковые",
+            "input": "4 4\n",
+            "expected": "4\n4\n",
+            "actual": "4\r\n4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль и отрицательное",
+            "input": "0 -3\n",
+            "expected": "0\n-3\n",
+            "actual": "0\r\n-3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 11,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Границы",
+            "input": "-1000 1000\n",
+            "expected": "-1000\n1000\n",
+            "actual": "-1000\r\n1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 557,
+        "checkedAt": "2026-12-02T17:35:58.6970382+03:00"
+      },
+      "updatedAt": "2026-12-02T17:35:59.2557163+03:00"
+    },
+    "2.3": {
+      "code": "#include \u003ciostream\u003e\nint main(){\n    int n{};\n    std::cin\u003e\u003en;\n    \n    int* first{new int{n}};\n    int* second{first};\n    \n    std::cout\u003c\u003c*second\u003c\u003c'\\n';\n    \n    delete first;\n    first=nullptr;\n    second=nullptr;\n    \n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "51e3c1d777bfe0dfe9e6354c26469f172b050b2830e50a796d742439d0cef8b2",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Исходный пример",
+            "input": "25\n",
+            "expected": "25\n",
+            "actual": "25\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 99,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ноль",
+            "input": "0\n",
+            "expected": "0\n",
+            "actual": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательное",
+            "input": "-7\n",
+            "expected": "-7\n",
+            "actual": "-7\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Граница",
+            "input": "1000\n",
+            "expected": "1000\n",
+            "actual": "1000\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 577,
+        "checkedAt": "2026-12-02T17:38:36.3688014+03:00"
+      },
+      "updatedAt": "2026-12-02T17:38:36.9468855+03:00"
+    },
+    "2.4": {
+      "code": "#include \u003ciostream\u003e\nint main(){\n    int n{};\n    std::cin\u003e\u003en;\n    \n    int* data{new int[n]{}};\n    int total{};\n    \n    for(int i = 0;i \u003c n; ++i){\n        data[i] += i + 1;\n        total += data[i];\n    }\n    \n    std::cout\u003c\u003ctotal\u003c\u003c'\\n';\n    delete[] data;\n    data = nullptr;\n    \n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "7b93740e0c4ca1f3afceb31c6b175913421def449cc55a686b2771f7e685636b",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Четыре элемента",
+            "input": "4\n",
+            "expected": "10\n",
+            "actual": "10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 80,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Один",
+            "input": "1\n",
+            "expected": "1\n",
+            "actual": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Два",
+            "input": "2\n",
+            "expected": "3\n",
+            "actual": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Верхняя граница",
+            "input": "20\n",
+            "expected": "210\n",
+            "actual": "210\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 11,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Десять",
+            "input": "10\n",
+            "expected": "55\n",
+            "actual": "55\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 11,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 561,
+        "checkedAt": "2026-12-02T17:48:58.1708158+03:00"
+      },
+      "updatedAt": "2026-12-02T17:48:58.7332533+03:00"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nint* createCounter(int start){\n    if (start \u003c= 100 \u0026\u0026 start \u003e= 0){\n        return new int (start);\n    }\n    return nullptr;\n}\nbool increase(int* counter,int amount){\n    if (counter == nullptr || amount \u003e 100 || amount \u003c 1 || *counter \u003e 100 || *counter \u003c 0){\n        return false;\n    } \n    \n    *counter += amount;\n    \n    if (*counter \u003e 100){\n        *counter -= amount;\n        return false;\n    }\n    return true;\n    \n}\nint main(){\n    int a{}, b{};\n    if(!(std::cin \u003e\u003e a \u003e\u003e b)){\n        std::cout \u003c\u003c \"Input error\\n\";\n        return 1;\n    }\n    \n    int* aa = createCounter(a);\n    if (aa == nullptr){\n        std::cout \u003c\u003c \"Invalid start\\n\";\n        return 0;\n    }\n    \n    std::cout \u003c\u003c \"Success: \" \u003c\u003c std::boolalpha \u003c\u003c increase(aa, b) \u003c\u003c \"\\nValue: \" \u003c\u003c *aa \u003c\u003c \"\\n\";\n    \n    delete aa;\n    aa = nullptr;\n    \n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "53dafdaeb1dcd4851720858f76cdc779e3d5cbfd9d184325af0d3263f1b661ad",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычное увеличение",
+            "input": "20 15\n",
+            "expected": "Success: true\nValue: 35\n",
+            "actual": "Success: true\r\nValue: 35\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 73,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Точная граница",
+            "input": "90 10\n",
+            "expected": "Success: true\nValue: 100\n",
+            "actual": "Success: true\r\nValue: 100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Переполнение диапазона",
+            "input": "95 6\n",
+            "expected": "Success: false\nValue: 95\n",
+            "actual": "Success: false\r\nValue: 95\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 13,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевая прибавка",
+            "input": "10 0\n",
+            "expected": "Success: false\nValue: 10\n",
+            "actual": "Success: false\r\nValue: 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательная прибавка",
+            "input": "10 -5\n",
+            "expected": "Success: false\nValue: 10\n",
+            "actual": "Success: false\r\nValue: 10\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Большая прибавка",
+            "input": "0 101\n",
+            "expected": "Success: false\nValue: 0\n",
+            "actual": "Success: false\r\nValue: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательный старт",
+            "input": "-1 2\n",
+            "expected": "Invalid start\n",
+            "actual": "Invalid start\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Большой старт",
+            "input": "101 2\n",
+            "expected": "Invalid start\n",
+            "actual": "Invalid start\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ошибка ввода",
+            "input": "x 3\n",
+            "expected": "Input error\n",
+            "actual": "Input error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Максимальная прибавка",
+            "input": "0 100\n",
+            "expected": "Success: true\nValue: 100\n",
+            "actual": "Success: true\r\nValue: 100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 12,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 618,
+        "checkedAt": "2026-12-02T18:16:20.3783729+03:00"
+      },
+      "updatedAt": "2026-12-02T18:16:20.9985698+03:00"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003ciomanip\u003e\nvoid printStats(const int* data,int n){\n    int min = 999999;\n    int max = -999999;\n    double avg = 0.0;\n    int pos = 0;\n    double sum = 0.0;\n    \n    for (int i = 0; i \u003c n; i++){\n        if (data[i] \u003e max) max = data[i];\n        if (data[i] \u003c min) min = data[i];\n        if (data[i] \u003e 0) pos += 1;\n        sum += data[i];\n    }\n    avg = sum / n;\n    \n    std::cout \u003c\u003c \"Min: \" \u003c\u003c min \u003c\u003c \"\\n\";\n    std::cout \u003c\u003c \"Max: \" \u003c\u003c max \u003c\u003c \"\\n\";\n    std::cout \u003c\u003c \"Average: \" \u003c\u003c std::fixed \u003c\u003c std::setprecision(2) \u003c\u003c avg \u003c\u003c \"\\n\";\n    std::cout \u003c\u003c \"Positive: \" \u003c\u003c pos \u003c\u003c \"\\n\";\n    \n    delete[] data;\n    data = nullptr;\n}\nint main(){\n    int n = 0;\n    if(!(std::cin \u003e\u003e n)){\n        std::cout \u003c\u003c \"Input error\\n\";\n        return 1;\n    }\n    if (n \u003c 1 || n \u003e 100){\n        std::cout \u003c\u003c \"Invalid size\\n\";\n        return 0;\n    }\n    \n    int* data = new int[n];\n\n    for (int i = 0; i \u003c n; ++i) {\n        if (!(std::cin \u003e\u003e data[i])) {\n            std::cout \u003c\u003c \"Input error\\n\";\n            delete[] data;\n            return 1;\n        }\n        if (data[i] \u003c -1000 || data[i] \u003e 1000) {\n            std::cout \u003c\u003c \"Invalid value\\n\";\n            delete[] data;\n            return 0;\n        }\n    }\n    \n    printStats(data, n);\n\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "f82121281f4a246aea24435c84b4e7dab274b71ad97e3506991918e7939af55b",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Смешанные температуры",
+            "input": "5\n12 18 -3 7 21\n",
+            "expected": "Min: -3\nMax: 21\nAverage: 11.00\nPositive: 4\n",
+            "actual": "Min: -3\r\nMax: 21\r\nAverage: 11.00\r\nPositive: 4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 107,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательные",
+            "input": "3\n-2 -5 -8\n",
+            "expected": "Min: -8\nMax: -2\nAverage: -5.00\nPositive: 0\n",
+            "actual": "Min: -8\r\nMax: -2\r\nAverage: -5.00\r\nPositive: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Один ноль",
+            "input": "1\n0\n",
+            "expected": "Min: 0\nMax: 0\nAverage: 0.00\nPositive: 0\n",
+            "actual": "Min: 0\r\nMax: 0\r\nAverage: 0.00\r\nPositive: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 22,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Дробное среднее",
+            "input": "3\n1 2 2\n",
+            "expected": "Min: 1\nMax: 2\nAverage: 1.67\nPositive: 3\n",
+            "actual": "Min: 1\r\nMax: 2\r\nAverage: 1.67\r\nPositive: 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 21,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Границы значений",
+            "input": "2\n-1000 1000\n",
+            "expected": "Min: -1000\nMax: 1000\nAverage: 0.00\nPositive: 1\n",
+            "actual": "Min: -1000\r\nMax: 1000\r\nAverage: 0.00\r\nPositive: 1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 20,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Повторы",
+            "input": "4\n9 9 9 9\n",
+            "expected": "Min: 9\nMax: 9\nAverage: 9.00\nPositive: 4\n",
+            "actual": "Min: 9\r\nMax: 9\r\nAverage: 9.00\r\nPositive: 4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 21,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевая длина",
+            "input": "0\n",
+            "expected": "Invalid size\n",
+            "actual": "Invalid size\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательная длина",
+            "input": "-2\n",
+            "expected": "Invalid size\n",
+            "actual": "Invalid size\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 21,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Слишком большая длина",
+            "input": "101\n",
+            "expected": "Invalid size\n",
+            "actual": "Invalid size\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ошибка размера",
+            "input": "abc\n",
+            "expected": "Input error\n",
+            "actual": "Input error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 19,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неполный ввод",
+            "input": "3\n7 8\n",
+            "expected": "Input error\n",
+            "actual": "Input error\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 1,
+            "expectedExit": 1,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Недопустимое значение",
+            "input": "2\n3 1001\n",
+            "expected": "Invalid value\n",
+            "actual": "Invalid value\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 22,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Сто элементов",
+            "input": "100\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n",
+            "expected": "Min: 1\nMax: 1\nAverage: 1.00\nPositive: 100\n",
+            "actual": "Min: 1\r\nMax: 1\r\nAverage: 1.00\r\nPositive: 100\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 18,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 879,
+        "checkedAt": "2026-12-02T22:02:33.7111851+03:00"
+      },
+      "updatedAt": "2026-12-02T22:02:34.593728+03:00"
+    }
+  }
+}
