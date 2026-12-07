@@ -20,6 +20,8 @@
 | 12 | [12-vectors-practice](./12-vectors-practice/README.md) | Изучение vector. Создание, изменение, доступ к элементам по индексу и обработке данных | `backup.cpp`, `queue.cpp`, `readings.cpp`, `scores.cpp` |
 | 13 | [13-iterator-map](./13-iterator-map/README.md) | Изучение итераторов, работа со словарями | `drinks.cpp`, `sensors.cpp` |
 | 14 | [14-containers-callback](./14-containers-callback/README.md) | Применение указателей на функции, поинтеров, nullpntr, векторов, словарей и итераторов | Файлы с тренажера |
+| 15 | [15-function-pointers](./15-function-pointers/README.md) | Применение yказатели на функции и callback | Файлы с тренажера |
+
 
 Первая работа — стартовый пример для знакомства с репозиторием.
 Преподаватель дополняет таблицу по мере выдачи заданий.
