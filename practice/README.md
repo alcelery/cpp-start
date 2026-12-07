@@ -6,7 +6,20 @@
 
 | № | Папка | Тема | Что сохранять |
 |---|---|---|---|
-| 01 | [01-hello-cpp](01-hello-cpp/README.md) | Первая программа и вывод в консоль | `main.cpp`, `report.md`, файлы проекта при использовании |
+| 01 | [01-hello-cpp](./01-hello-cpp/README.md) | Первая программа и вывод в консоль | `main.cpp`, `report.md`|
+| 02 | [02-it-meetup](./02-it-meetup/README.md) | Работа с переменными, арифметическими операциями и форматированным выводом | `main.cpp` |
+| 03 | [02-it-meetup](./03-three-tasks/README.md) | Работа с вводом/выводом, строками, математическими операциями и логическими переменными | `task01.cpp`, `task02.cpp`, `task03.cpp` |
+| 04 | [04-three-tasks-2](./04-three-tasks-2/README.md) | Работа с условными операторами и циклами | `task1.cpp`, `task2.cpp`, `task3.cpp` |
+| 05 | [05-function-practice](./05-function-practice/README.md) | Работа с функциями, пространствами имен, перегрузкой функций | `task1.cpp`, `task2.cpp`, `task3.cpp` |
+| 06 | [06-trainer-01](./06-trainer-01/README.md) | Повтороние и практическое применение основ языка C++ | Файлы с тренажера |
+| 07 | [07-trainer-02](./07-trainer-02/README.md) | Применение численных рядов, namespace и constexpr  | Файлы с тренажера |
+| 08 | [08-refactoring-practice](./08-refactoring-practice/README.md) | Рефакторинг устаревшего кода программы  | `main.cpp` |
+| 09 | [09-trainer-03](./09-trainer-03/README.md) | Применение численных рядов, поинтеров, nullpntr и constexpr  | Файлы с тренажера |
+| 10 | [10-memory-organization](./10-memory-organization/README.md) | Организации памяти, время жизни объектов, указатели и ссылки, безопасная передача параметров | `main.cpp` |
+| 11 | [11-test-cpp](./11-test-cpp/README.md) | Организация памяти, время жизни объектов,муказатели и динамическое выделение памяти | `tasks.cpp` |
+| 12 | [12-vectors-practice](./12-vectors-practice/README.md) | Изучение vector. Создание, изменение, доступ к элементам по индексу и обработке данных | `backup.cpp`, `queue.cpp`, `readings.cpp`, `scores.cpp` |
+| 13 | [13-iterator-map](./13-iterator-map/README.md) | Изучение итераторов, работа со словарями | `drinks.cpp`, `sensors.cpp` |
+| 14 | [14-containers-callback](./14-containers-callback/README.md) | Применение указателей на функции, поинтеров, nullpntr, векторов, словарей и итераторов | Файлы с тренажера |
 
 Первая работа — стартовый пример для знакомства с репозиторием.
 Преподаватель дополняет таблицу по мере выдачи заданий.
@@ -19,3 +32,9 @@
 | `report.md` | Ответы и результаты проверок студента |
 
 Порядок сохранения и отправки — в [правилах сдачи](../docs/SUBMIT.md).
+
+## Дополниельные необязательные работы
+
+| № | Папка | Тема | Что сохранять |
+|---|---|---|---|
+| 01 | [extra-NFSMW-Blacklist](./extra-NFSMW-Blacklist/README.md) | Консольное приложение для учета списка машин | `task.cpp` |
