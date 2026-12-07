@@ -7,4 +7,4 @@
 
 ## Выполненое задание
 
-Готовые задания можно найти в папке [Universal_Trainer_cpp...](./Universal_Trainer_cpp-containers-callback-practice-110_practice_ALHARU_Кошина_Александра/)
+Готовые задания можно найти в папке [Universal_Trainer_cpp...](./Universal_Trainer_cpp-function-pointers-25-3-practice_practice_03FFRF_Кошина_Александра/)
