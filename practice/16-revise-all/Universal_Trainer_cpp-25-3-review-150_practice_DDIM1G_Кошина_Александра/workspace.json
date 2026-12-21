@@ -1,0 +1,991 @@
+{
+  "workType": "practice",
+  "releaseId": "DDIM1G",
+  "student": "Кошина Александра",
+  "group": "25/3",
+  "version": "The Grid Edition 3.0.0 · 1.0 · DDIM1G",
+  "startedAt": "2026-12-21T12:09:04.65404709Z",
+  "updatedAt": "2026-12-21T13:53:44.423082095Z",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int d = 0; \n    int price = 0;\n    std::cin \u003e\u003e d;\n    \n    if (d == 0){\n        price = 0;\n    } else if (d \u003e= 1 \u0026\u0026 d \u003c= 10){\n        price = 100;\n    } else if (d \u003e 10){\n        price = 100 + (d - 10) * 8;\n    }\n    \n    std::cout \u003c\u003c price;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "88d0e339e29fc98b86892d435fc02ec6dd0c4cf8205521a49e6e7845b517efd5",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "14\n",
+            "expected": "132\n",
+            "actual": "132",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1052,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "0\n",
+            "expected": "0\n",
+            "actual": "0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 848,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "10\n",
+            "expected": "100\n",
+            "actual": "100",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "11\n",
+            "expected": "108\n",
+            "actual": "108",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "100\n",
+            "expected": "820\n",
+            "actual": "820",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 843,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4844,
+        "checkedAt": "2026-12-21T12:12:22.714133111Z"
+      },
+      "updatedAt": "2026-12-21T12:12:27.559179762Z"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int n; std::cin \u003e\u003e n;\n    int count = 0, sum = 0;\n    int x = 0;\n    \n    if (n == 0){\n        std::cout \u003c\u003c \"0 0\\n\";\n        return 0;\n    }\n    \n    for (int i = 0; i \u003c n; i++){\n        std::cin \u003e\u003e x;\n        if (x \u003e 0){\n            count += 1;\n            sum += x;\n        }\n    }\n    \n    std::cout \u003c\u003c count \u003c\u003c ' ' \u003c\u003c sum \u003c\u003c '\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "ec4e6dcb60ae006ff2ed727937572e944bd52a5c6fcc62f0b9b3e684aa3c1d81",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "5\n-2 0 4 3 -5\n",
+            "expected": "2 7\n",
+            "actual": "2 7\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1059,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "0\n",
+            "expected": "0 0\n",
+            "actual": "0 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1054,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n0 -1 -2\n",
+            "expected": "0 0\n",
+            "actual": "0 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1058,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "1\n100\n",
+            "expected": "1 100\n",
+            "actual": "1 100\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1059,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "4\n2 2 2 2\n",
+            "expected": "4 8\n",
+            "actual": "4 8\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1055,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5286,
+        "checkedAt": "2026-12-21T12:15:46.194070663Z"
+      },
+      "updatedAt": "2026-12-21T12:15:51.480527028Z"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\nint area(int side) {\n    return side * side;\n}\n\nint area(int width, int height) {\n    return width * height;\n}\n\nint main() {\n    int a,b,c; std::cin \u003e\u003e a \u003e\u003e b \u003e\u003e c;\n    std::cout \u003c\u003c area(a) \u003c\u003c \" \" \u003c\u003c area(b, c) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "caa13879566afb0bb7a875f69723de146121ca0e2c2e1fa862cfe923a7f94183",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "3 4 5\n",
+            "expected": "9 20\n",
+            "actual": "9 20\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 845,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "1 1 1\n",
+            "expected": "1 1\n",
+            "actual": "1 1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1044,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "50 50 50\n",
+            "expected": "2500 2500\n",
+            "actual": "2500 2500\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "2 9 1\n",
+            "expected": "4 9\n",
+            "actual": "4 9\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 837,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 3771,
+        "checkedAt": "2026-12-21T12:19:33.655701823Z"
+      },
+      "updatedAt": "2026-12-21T12:19:37.427931317Z"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int values[100]; int n; \n    std::cin \u003e\u003e n;\n    int min = 99;\n    int ind = 0;\n    int x = 0;\n    for(int i = 0; i \u003c n; i++){\n        std::cin \u003e\u003e x;\n        values[i] = x;\n        if (x == min){\n            min = x;\n        } else if (x \u003c min){\n            ind = i;\n            min = x;\n        }\n    } \n    std::cout \u003c\u003c min \u003c\u003c \" \" \u003c\u003c ind \u003c\u003c std::endl;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "177a0dd8749233eba2d191bd6db2aa2cec30ee9d4a07d87b4b65ac9ab22d4844",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "main.cpp: In function 'int main()':\nmain.cpp:3:9: warning: variable 'values' set but not used [-Wunused-but-set-variable]\n    3 |     int values[100]; int n;\n      |         ^~~~~~\n",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "5\n4 -2 0 -2 5\n",
+            "expected": "-2 1\n",
+            "actual": "-2 1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 845,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "1\n7\n",
+            "expected": "7 0\n",
+            "actual": "7 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "4\n9 8 7 6\n",
+            "expected": "6 3\n",
+            "actual": "6 3\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1047,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "3\n0 0 0\n",
+            "expected": "0 0\n",
+            "actual": "0 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 842,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "3\n-1000 1000 -1000\n",
+            "expected": "-1000 0\n",
+            "actual": "-1000 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4831,
+        "checkedAt": "2026-12-21T12:28:54.819754543Z"
+      },
+      "updatedAt": "2026-12-21T12:28:59.651548244Z"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\nvoid addRef(int\u0026 value, int delta) {\n    value += delta;\n}\nvoid addPtr(int* p, int delta) {\n    if (p == nullptr){\n        return;\n    }\n    (*p) += delta;\n}\nint main() {\n    int a,b,k,flag; std::cin \u003e\u003e a \u003e\u003e b \u003e\u003e k \u003e\u003e flag;\n    addRef(a, k);\n    if (flag == 1){\n        addPtr(\u0026b, k);\n    } else if (flag == 0){\n        addPtr(nullptr, k);\n    }\n    std::cout \u003c\u003c a \u003c\u003c ' ' \u003c\u003c b \u003c\u003c '\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "ba40248655da6b4fdcc6595e7d1c1d122447ca5150e50b02864084ee4ca43109",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "3 7 5 1\n",
+            "expected": "8 12\n",
+            "actual": "8 12\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "3 7 5 0\n",
+            "expected": "8 7\n",
+            "actual": "8 7\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 841,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "-10 -4 0 1\n",
+            "expected": "-10 -4\n",
+            "actual": "-10 -4\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "-100 100 3 0\n",
+            "expected": "-97 100\n",
+            "actual": "-97 100\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "0 -5 5 1\n",
+            "expected": "5 0\n",
+            "actual": "5 0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 841,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4827,
+        "checkedAt": "2026-12-21T12:36:36.226009014Z"
+      },
+      "updatedAt": "2026-12-21T12:36:41.054436373Z"
+    },
+    "4.2": {
+      "code": "#include \u003ciostream\u003e\n/*\nint a = 4, b = 9;\nint\u0026 r = a;\nint* p = \u0026a;\nr += 3;\n*p *= 2;\np = \u0026b;\n*p -= 1;\np = nullptr;\nstd::cout \u003c\u003c a \u003c\u003c ' ' \u003c\u003c b \u003c\u003c '\\n';\n*/\nint main() {\n    // а у нас меняется с 4 на 7, а после становиться 14. \n    // После изменения поинетра, он указывает на адрес переменной b\n    //Обнуление поинтера не меняет переменные, потому что поинтер перестает куда-либо указывать.\n    std::cout \u003c\u003c 14 \u003c\u003c \" \" \u003c\u003c 8 \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "ece08e6fb77e9cd14cd59d2f1fb61464658265bc249fa8cd8285fe957e8a62c8",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "",
+            "expected": "14 8\n",
+            "actual": "14 8\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 1049,
+        "checkedAt": "2026-12-21T12:41:33.324737201Z"
+      },
+      "updatedAt": "2026-12-21T12:41:34.374876241Z"
+    },
+    "5.1": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int x; std::cin \u003e\u003e x;\n    int* p = new int(x);\n    *p += 5;\n    std::cout \u003c\u003c *p \u003c\u003c \"\\n\"; //надо выводить раньше, потому что иначе не будет хнаеничя\n    delete p; // это не массив, поэтому применяем обычный делит\n    p = nullptr; // обнуляем поинтер\n    std::cout \u003c\u003c (p == nullptr) \u003c\u003c '\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "dc3b4e9af128f2e642d8e61cea01d4615a544572dcd89c9435291a1b60dbd69d",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "6\n",
+            "expected": "11\n1\n",
+            "actual": "11\n1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1053,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "-5\n",
+            "expected": "0\n1\n",
+            "actual": "0\n1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 840,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "100\n",
+            "expected": "105\n1\n",
+            "actual": "105\n1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1047,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "-100\n",
+            "expected": "-95\n1\n",
+            "actual": "-95\n1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1059,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4000,
+        "checkedAt": "2026-12-21T13:07:12.959443466Z"
+      },
+      "updatedAt": "2026-12-21T13:07:16.960221833Z"
+    },
+    "5.2": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int n; std::cin \u003e\u003e n;\n    int* values = new int[n];\n    int x = 0; int sum = 0;\n    \n    for (int i = 0; i \u003c n; i++){\n        std::cin \u003e\u003e x;\n        values[i] = x;\n    }\n    \n    for (int i = 0; i \u003c n; i++){\n        sum += values[i];\n    }\n    std::cout \u003c\u003c sum \u003c\u003c std::endl;\n    \n    for (auto p = values + n - 1; p \u003e= values; p--){\n        std::cout \u003c\u003c *p \u003c\u003c \" \";\n    }\n    \n    \n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "bb96edf6a2fc6160db403979f10cf52fa4bf4fdfadb6176760cce5259c9f8c75",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "4\n1 -2 3 0\n",
+            "expected": "2\n0 3 -2 1\n",
+            "actual": "2\n0 3 -2 1 ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 841,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "1\n-100\n",
+            "expected": "-100\n-100\n",
+            "actual": "-100\n-100 ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1047,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n2 2 2\n",
+            "expected": "6\n2 2 2\n",
+            "actual": "6\n2 2 2 ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1054,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "5\n0 0 0 0 0\n",
+            "expected": "0\n0 0 0 0 0\n",
+            "actual": "0\n0 0 0 0 0 ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 838,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 3782,
+        "checkedAt": "2026-12-21T13:04:15.29163906Z"
+      },
+      "updatedAt": "2026-12-21T13:04:19.074232531Z"
+    },
+    "6.1": {
+      "code": "#include \u003ciostream\u003e\nusing Operation = int(*)(int,int);\n\nint add(int a,int b) { return a + b; }\nint subtract(int a,int b) { return a - b; }\nint maximum(int a,int b) { \n    if (a \u003e b) return a;\n    else return b;   \n}\n\nint calculate(int a,int b,Operation fn) { return fn(a, b); } // TODO\n\nint main() {\n    int op,a,b; std::cin\u003e\u003eop\u003e\u003ea\u003e\u003eb;\n    switch (op){\n        case 1: \n            std::cout \u003c\u003c calculate(a, b, add);\n            break;\n        case 2: \n            std::cout \u003c\u003c calculate(a, b, subtract);\n            break;\n        case 3: \n            std::cout \u003c\u003c calculate(a, b, maximum);\n            break;\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "d5f5201d875f6dc4db46f5965a2d7fe9a5c1ef8908f7d015b8c89d3b891f5f80",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "1 12 -5\n",
+            "expected": "7\n",
+            "actual": "7",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 871,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "2 3 9\n",
+            "expected": "-6\n",
+            "actual": "-6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3 -3 -9\n",
+            "expected": "-3\n",
+            "actual": "-3",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1047,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "3 4 4\n",
+            "expected": "4\n",
+            "actual": "4",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 842,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "1 -50 -50\n",
+            "expected": "-100\n",
+            "actual": "-100",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1048,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4860,
+        "checkedAt": "2026-12-21T13:11:16.984913016Z"
+      },
+      "updatedAt": "2026-12-21T13:11:21.846086518Z"
+    },
+    "7.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nint main(){\n    int n;std::cin\u003e\u003en;std::vector\u003cint\u003e v;\n    for(int i=0;i\u003cn;++i){int x;std::cin\u003e\u003ex;v.push_back(x);}\n    for(auto it=v.begin();it!=v.end(); ){\n        if(*it\u003e50) it = v.erase(it);\n        else it++;\n    }\n    std::cout\u003c\u003cv.size()\u003c\u003c'\\n';\n    if(v.empty()) std::cout\u003c\u003c\"EMPTY\\n\";\n    else {\n        for(auto it=v.begin();it!=v.end();++it){\n            if(it!=v.begin())std::cout\u003c\u003c' ';\n            std::cout\u003c\u003c*it;\n        }\n        std::cout\u003c\u003c'\\n';\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "75e82045341c9206f9799c7e2a490a02d5087eb17d1f7e015b59f17b5fc51a80",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "6\n52 53 50 -2 100 4\n",
+            "expected": "3\n50 -2 4\n",
+            "actual": "3\n50 -2 4\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "0\n",
+            "expected": "0\nEMPTY\n",
+            "actual": "0\nEMPTY\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1266,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\n51 52 100\n",
+            "expected": "0\nEMPTY\n",
+            "actual": "0\nEMPTY\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1275,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "3\n0 50 -1\n",
+            "expected": "3\n0 50 -1\n",
+            "actual": "3\n0 50 -1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1057,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "4\n-1 51 3 55\n",
+            "expected": "2\n-1 3\n",
+            "actual": "2\n-1 3\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1057,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5706,
+        "checkedAt": "2026-12-21T13:16:43.39698997Z"
+      },
+      "updatedAt": "2026-12-21T13:16:49.104775556Z"
+    },
+    "7.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n#include \u003cmap\u003e\nint main(){\n    int n; std::cin \u003e\u003e n;\n    std::map\u003cstd::string, int\u003e counts;\n    std::string name;\n    std::string query;\n    for (int i = 0; i \u003c n; i++){\n        std::cin \u003e\u003e name;\n        counts[name] += 1;\n    }\n    std::cin \u003e\u003e query;\n    \n    if (counts.find(query) != counts.cend()) std::cout \u003c\u003c counts.find(query)-\u003esecond \u003c\u003c \"\\n\";\n    else std::cout \u003c\u003c \"NOT_FOUND\\n\";\n    \n    for (auto it = counts.cbegin(); it != counts.cend(); it++){\n        std::cout \u003c\u003c it-\u003efirst \u003c\u003c \" \" \u003c\u003c it-\u003esecond \u003c\u003c \"\\n\";\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "e0dab52e18f895ee7b93f33ee52e405dc35a267aa4ce987f8a2c069e9879a82a",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "5\nmove jump move hit jump\nmove\n",
+            "expected": "2\nhit 1\njump 2\nmove 2\n",
+            "actual": "2\nhit 1\njump 2\nmove 2\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1483,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "0\nidle\n",
+            "expected": "NOT_FOUND\n",
+            "actual": "NOT_FOUND\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1272,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "3\nz a z\nx\n",
+            "expected": "NOT_FOUND\na 1\nz 2\n",
+            "actual": "NOT_FOUND\na 1\nz 2\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1275,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "1\nrun\nrun\n",
+            "expected": "1\nrun 1\n",
+            "actual": "1\nrun 1\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1473,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "3\na a a\na\n",
+            "expected": "3\na 3\n",
+            "actual": "3\na 3\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1277,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 6783,
+        "checkedAt": "2026-12-21T13:31:49.322347949Z"
+      },
+      "updatedAt": "2026-12-21T13:31:56.106236485Z"
+    },
+    "8.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\nint main(){\n    std::string text;std::getline(std::cin,text);\n    auto position = text.find(\"=\");\n    \n    if (position == std::string::npos){\n        std::cout \u003c\u003c \"INVALID\\n\";\n        return 0;\n    }\n    \n    std::string name = text.substr(0, position);\n    std::string score = text.substr(position + 1);\n    \n    std::cout \u003c\u003c name \u003c\u003c \"=\" \u003c\u003c stoi(score) + 10 \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "e0a66d38e758e281d251a3f01f3e40d1bd90d575473208dfbbd35f669dfefdb5",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "Robot lab=7\n",
+            "expected": "Robot lab=17\n",
+            "actual": "Robot lab=17\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1053,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "No separator\n",
+            "expected": "INVALID\n",
+            "actual": "INVALID\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1051,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "Zero=0\n",
+            "expected": "Zero=10\n",
+            "actual": "Zero=10\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "Max=100\n",
+            "expected": "Max=110\n",
+            "actual": "Max=110\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1048,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "\n",
+            "expected": "INVALID\n",
+            "actual": "INVALID\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5252,
+        "checkedAt": "2026-12-21T13:40:07.1451391Z"
+      },
+      "updatedAt": "2026-12-21T13:40:12.398015581Z"
+    },
+    "8.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n#include \u003cstring_view\u003e\nstd::size_t prefixLength(std::string_view text) {\n    if (text.empty()) return 0;\n    auto pos = text.find(\"-\");\n    if (pos == std::string::npos) return text.size();\n    else return pos;\n    return 0;\n}\nint main(){\n    std::string s;std::getline(std::cin,s);\n    std::cout\u003c\u003cprefixLength(s)\u003c\u003c'\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "a45ff78637303b0a14667e846d0ab54dca6fbfa92c5c3c41a6aceea0f7fe5a23",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "level-one-two\n",
+            "expected": "5\n",
+            "actual": "5\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1053,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "single\n",
+            "expected": "6\n",
+            "actual": "6\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 839,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "-abc\n",
+            "expected": "0\n",
+            "actual": "0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1046,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "\n",
+            "expected": "0\n",
+            "actual": "0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 837,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "a b-c\n",
+            "expected": "3\n",
+            "actual": "3\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1047,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4825,
+        "checkedAt": "2026-12-21T13:43:54.78916088Z"
+      },
+      "updatedAt": "2026-12-21T13:43:59.615699457Z"
+    },
+    "8.3": {
+      "code": "#include \u003ciostream\u003e\n#include \u003ccstring\u003e\nint main(){\n    char a[11]{},b[11]{},result[12]{};\n    std::cin\u003e\u003ea\u003e\u003eb;\n    \n    if (strlen(a) + strlen(b) + 1 \u003e sizeof(result)){\n        std::cout \u003c\u003c \"TOO_LONG\\n\";\n        return 0;\n    }\n    \n    strcpy(result, a);\n    strcat(result, b);\n    \n    std::cout \u003c\u003c result \u003c\u003c \"\\n\";\n    std::cout \u003c\u003c strlen(result) \u003c\u003c \"\\n\";\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "042e5800daf8c07135e9f4b9ad4dd82441bdbac361c71f5916f6bdac50172a83",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "red blue\n",
+            "expected": "redblue\n7\n",
+            "actual": "redblue\n7\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 2",
+            "input": "abcdef ghijk\n",
+            "expected": "abcdefghijk\n11\n",
+            "actual": "abcdefghijk\n11\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1042,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 3",
+            "input": "abcdef ghijkl\n",
+            "expected": "TOO_LONG\n",
+            "actual": "TOO_LONG\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 844,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 4",
+            "input": "a b\n",
+            "expected": "ab\n2\n",
+            "actual": "ab\n2\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Проверка 5",
+            "input": "abcdefghij z\n",
+            "expected": "abcdefghijz\n11\n",
+            "actual": "abcdefghijz\n11\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 838,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4816,
+        "checkedAt": "2026-12-21T13:53:39.606082544Z"
+      },
+      "updatedAt": "2026-12-21T13:53:44.423081895Z"
+    }
+  }
+}
